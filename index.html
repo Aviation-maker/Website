@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetiq Aero | Charter & Trip Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors from Image */
+            --deep-navy: #0B1D2D;
+            --teal-blue: #00A7B5;
+            --titanium-gray: #6B7177;
+            --silver: #D7DADF;
+            --ice-white: #F5F7F8;
+            --dynamic-gradient: linear-gradient(135deg, #0B1D2D 0%, #00A7B5 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ice-white);
+            color: var(--deep-navy);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: #ffffff;
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 150px; /* Adjust based on your logo proportions */
+            width: auto;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            color: var(--deep-navy);
+        }
+
+        .logo-sub {
+            font-weight: 400;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            color: var(--teal-blue);
+        }
+
+        .logo-tagline {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: var(--titanium-gray);
+            text-transform: uppercase;
+            border-top: 1px solid var(--silver);
+            margin-top: 5px;
+            padding-top: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--teal-blue);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(11, 29, 45, 0.7), rgba(11, 29, 45, 0.7)), 
+                        url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=2000') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            background: var(--teal-blue);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #008a96;
+            transform: translateY(-3px);
+        }
+
+        /* --- Company Section --- */
+        .company {
+            padding: 80px 10%;
+            background: #fff;
+            text-align: center;
+        }
+
+        .company h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .company p {
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--titanium-gray);
+            font-size: 1.1rem;
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title .line {
+            width: 70px;
+            height: 4px;
+            background: var(--teal-blue);
+            margin: 15px auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 5px;
+            border-bottom: 5px solid var(--silver);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-bottom: 5px solid var(--teal-blue);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            color: var(--teal-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Inquiry & Contact Section --- */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: var(--deep-navy);
+            color: #fff;
+        }
+
+        .contact-info {
+            padding: 80px 10%;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .contact-form-container {
+            padding: 80px 10%;
+            background: #fff;
+            color: var(--deep-navy);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--silver);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .submit-btn {
+            background: var(--deep-navy);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--teal-blue);
+        }
+
+        footer {
+            background: #050e16;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 992px) {
+            .contact-section { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="brand-logo-area">
+            <img src="C:\Users\Shashank Mankar\Downloads\logo.png" alt="Kinetiq Aero Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-main">KINETIQ</span>
+                <span class="logo-sub">AERO</span>
+                <span class="logo-tagline">Charter & Trip Support</span>
+            </div>
+        </a>
+        <ul>
+            <li><a href="#company">Company</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Inquiries</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Global Mission Excellence</h1>
+        <p>Providing premier, personalized support for general aviation trip planning and global charter services.</p>
+        <a href="#contact" class="cta-btn">Book Trip Support</a>
+    </header>
+
+    <section class="company" id="company">
+        <h2>Kinetiq Aero</h2>
+        <p>
+            Kinetiq Aero is a leading provider of comprehensive aviation support. Our mission is to bridge the gap in international logistics, 
+            offering 24/7 technical and operational assistance to ensure your aircraft and crew reach their destination safely and efficiently. 
+            From solo ferry pilots to large-scale charter operations, we handle the details so you can focus on the flight.
+        </p>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Aviation Services</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Ferry Delivery Flight</h3>
+                <p>Global aircraft repositioning. We provide vetted, experienced ferry pilots and handle fuel stops, customs, and oceanic clearances.</p>
+            </div>
+            <div class="service-card">
+                <h3>Flight Planning</h3>
+                <p>Optimized route analysis, computerized flight plans, and real-time weather monitoring to ensure the most efficient path for every mission.</p>
+            </div>
+            <div class="service-card">
+                <h3>Permit & Ground Handling</h3>
+                <p>Swift procurement of landing and overflight permits. We coordinate with local FBOs and handlers for seamless on-ground transitions.</p>
+            </div>
+            <div class="service-card">
+                <h3>Crew Assistance</h3>
+                <p>Logistical support for crews, including premium hotel bookings, secure ground transport, and expedited visa processing.</p>
+            </div>
+            <div class="service-card">
+                <h3>Aircraft Charter</h3>
+                <p>End-to-end charter management for executive or specialized travel, matching the right aircraft to your specific needs.</p>
+            </div>
+            <div class="service-card">
+                <h3>Worldwide Operations</h3>
+                <p>A global network of partners allowing us to support trips in virtually any jurisdiction, regardless of complexity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-info">
+            <h2>Contact Us</h2>
+            <p style="margin: 20px 0;">Available 24/7/365 for your global operations.</p>
+            <p><strong>Email:</strong> info@kinetiq.aero</p>
+            <p><strong>Phone:</strong> +1 (800) 555-0199</p>
+            <p><strong>HQ:</strong> Suit 108 Business Park, Sharjah, U.A.E</p>
+        </div>
+<div class="contact-form-container">
+    <h3 style="margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px;">Trip Support Inquiry</h3>
+    
+    <form action="https://formspree.io/f/meedjwle" method="POST">
+        
+        <div class="form-group">
+            <label>Full Name<span class="required-star" style="color: #D93025; margin-left: 3px;">*</span></label>
+            <input type="text" name="name" required placeholder="Captain John Smith" style="width: 100%; padding: 12px; border: 1px solid #D7DADF; border-radius: 4px; font-family: 'Montserrat', sans-serif;">
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+            <label>Email Address<span class="required-star" style="color: #D93025; margin-left: 3px;">*</span></label>
+            <input type="email" name="email" required placeholder="ops@company.com" style="width: 100%; padding: 12px; border: 1px solid #D7DADF; border-radius: 4px; font-family: 'Montserrat', sans-serif;">
+        </div>
+
+<div class="form-group" style="margin-top: 1.5rem;">
+            <label>Aircraft Type<span class="required-star" style="color: #D93025; margin-left: 3px;">*</span></label>
+            <input type="text" name="Aircraft type" required placeholder="e.g. B747 or IL-76" style="width: 100%; padding: 12px; border: 1px solid #D7DADF; border-radius: 4px; font-family: 'Montserrat', sans-serif;">
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+            <label>Aircraft Registration<span class="required-star" style="color: #D93025; margin-left: 3px;">*</span></label>
+            <input type="text" name="tail_number" required placeholder="e.g. N12345 or D-EXXX" style="width: 100%; padding: 12px; border: 1px solid #D7DADF; border-radius: 4px; font-family: 'Montserrat', sans-serif;">
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+            <label>Trip Details & Services Required<span class="required-star" style="color: #D93025; margin-left: 3px;">*</span></label>
+            <textarea name="message" rows="5" required placeholder="Please provide route, dates, and whether you need ferry, handling, or permits..." style="width: 100%; padding: 12px; border: 1px solid #D7DADF; border-radius: 4px; font-family: 'Montserrat', sans-serif; resize: vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" style="margin-top: 1.5rem; background: #0B1D2D; color: white; border: none; width: 100%; padding: 18px; font-weight: 700; text-transform: uppercase; cursor: pointer; letter-spacing: 1px; transition: 0.3s;">
+            Send Mission Request
+        </button>
+        
+    </form>
+</div>
+    </section>
+
+    <footer>
+        &copy; 2026 KINETIQ AERO. All Rights Reserved. Charter & Trip Support Solutions.
+    </footer>
+
+</body>
+</html>
